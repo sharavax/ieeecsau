@@ -1,0 +1,9 @@
+node_modules/
+target/
+backend/data/
+backend/uploads/
+backend/config/
+backend/src/main/resources/static/
+backend/backups/
+public-site/
+old-static-site/
