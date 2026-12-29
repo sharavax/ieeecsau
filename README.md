@@ -18,6 +18,8 @@ Java full stack: Spring Boot (REST API, security, database) and React (animated 
 
 Needs Java 17. Building also needs Maven and Node.js.
 
+**To stop it, press Ctrl+C in that window.** Don't end it from Task Manager: after a forced stop or a power cut, the most recent edits can be missing. Run `publish.bat` after important changes, because the published copy also keeps your content safe online.
+
 ## Update content (no code)
 
 Open http://localhost:8090/admin and sign in. You can add, edit and delete members, events and meetings, upload photos, and read messages from the Join page.
