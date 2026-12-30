@@ -16,7 +16,7 @@ jobs:
         with:
           node-version: 24
       # The daily run starts working after you have run this once by hand (Actions > Save content > Run workflow).
-      - if: github.event_name == 'workflow_dispatch' || hashFiles('frontend/saved/events.json') != ''
+      - if: github.event_name != 'schedule' || hashFiles('frontend/saved/events.json') != ''
         run: node frontend/save.mjs
       - run: |
           [ -d frontend/saved ] || exit 0

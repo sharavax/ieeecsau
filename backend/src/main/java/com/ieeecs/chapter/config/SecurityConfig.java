@@ -51,7 +51,7 @@ class SecurityConfig {
                 .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .headers(h -> h.contentSecurityPolicy(p -> p.policyDirectives(
-                "default-src 'self'; img-src 'self' data: blob: https://res.cloudinary.com; style-src 'self' 'unsafe-inline'; "
+                "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
                 + "object-src 'none'; base-uri 'self'; frame-ancestors 'none'")))
             .addFilterBefore(loginThrottle(limiter, address), UsernamePasswordAuthenticationFilter.class)
             .build();

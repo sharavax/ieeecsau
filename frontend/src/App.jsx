@@ -9,11 +9,12 @@ import Home from "./pages/Home.jsx";
 import Team from "./pages/Team.jsx";
 import { EventPage, Events } from "./pages/Events.jsx";
 import { About, Meetings } from "./pages/Info.jsx";
+import Awards from "./pages/Awards.jsx";
 import Gallery from "./pages/Gallery.jsx";
 import Join from "./pages/Join.jsx";
 const Admin = lazy(() => import("./pages/Admin.jsx"));
 
-const NAV = [["/", "Home"], ["/about", "About"], ["/team", "Team"], ["/events", "Events"], ["/gallery", "Gallery"], ["/meetings", "Meetings"], ["/join", "Join"]];
+const NAV = [["/", "Home"], ["/achievements", "Achievements"], ["/events", "Events"], ["/gallery", "Gallery"], ["/team", "Team"], ["/about", "About"], ["/meetings", "Meetings"], ["/join", "Join"]];
 
 function ThemeButton() {
   const dark = useTheme() === "dark";
@@ -90,6 +91,7 @@ export default function App() {
             <Route path="/team" element={<Team />} />
             <Route path="/events" element={<Events />} />
             <Route path="/events/:id" element={<EventPage />} />
+            <Route path="/achievements" element={<Awards />} />
             <Route path="/gallery" element={<Gallery />} />
             <Route path="/meetings" element={<Meetings />} />
             <Route path="/join" element={<Join />} />

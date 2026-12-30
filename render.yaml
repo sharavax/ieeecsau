@@ -1,4 +1,4 @@
-# Render reads this file (New > Blueprint) and asks for the three secret values.
+# Render reads this file (New > Blueprint) and asks for the two secret values.
 services:
   - type: web
     name: ieeecsau-api
@@ -15,8 +15,6 @@ services:
       - key: SPRING_PROFILES_ACTIVE
         value: cloud
       - key: DATABASE_URL
-        sync: false
-      - key: CLOUDINARY_URL
         sync: false
       - key: ADMIN_PASSWORD
         sync: false

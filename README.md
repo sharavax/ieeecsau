@@ -59,16 +59,15 @@ Set these environment variables before starting:
 
 The `ieee_cs` database is created automatically. It starts with only the 2026-27 team; existing H2 records are not copied.
 
-## Put the full app online (Vercel, Render, Neon, Cloudinary)
+## Put the full app online (Vercel, Render, Neon)
 
 | Service | Job | Settings come from |
 | --- | --- | --- |
 | Vercel | The React site. Passes `/api` on to Render | `frontend/vercel.json`, root directory `frontend` |
 | Render | The Java backend | `render.yaml`, `backend/Dockerfile` |
-| Neon | PostgreSQL database | `DATABASE_URL` on Render |
-| Cloudinary | Photos | `CLOUDINARY_URL` on Render |
+| Neon | PostgreSQL database, including photos | `DATABASE_URL` on Render |
 
-1. **Render:** New > Blueprint, choose this repository, and enter `DATABASE_URL`, `CLOUDINARY_URL` and `ADMIN_PASSWORD` (12 characters or more). Never put these in this repository.
+1. **Render:** New > Blueprint, choose this repository, and enter `DATABASE_URL` and `ADMIN_PASSWORD` (12 characters or more). Never put these in this repository.
 2. If the address Render gives is not `https://ieeecsau-api.onrender.com`, change it in `frontend/vercel.json`.
 3. **Move the content:** run `start.bat`, then `migrate.bat`. It can be run again safely.
 4. **Save a copy:** on GitHub, Actions > Save content > Run workflow. It then runs every night. Vercel shows this copy at once while the free Render server wakes up.

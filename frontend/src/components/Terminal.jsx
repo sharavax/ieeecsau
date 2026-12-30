@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 import { eventDates, isPast } from "../api.js";
 import { setTheme, useTheme } from "../theme.js";
 
-const PAGES = ["about", "team", "events", "gallery", "meetings", "join"];
+const PAGES = ["achievements", "about", "team", "events", "gallery", "meetings", "join"];
 const HELP = [
   "team            who leads the chapter",
   "committee NAME  who is in it, e.g. committee design",

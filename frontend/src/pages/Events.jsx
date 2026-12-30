@@ -1,22 +1,9 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router";
 import { motion } from "motion/react";
-import { eventDates, isPast, large, lines, thumb, useApi } from "../api.js";
+import { eventDates, isPast, lines, thumb, useApi } from "../api.js";
 import Photos from "../components/Photos.jsx";
 import { Cascade, EventRows, PageHead, Status, rise } from "../components/ui.jsx";
-
-function Winners({ events }) {
-  if (!events.length) return null;
-  return (
-    <section className="winners"><div className="wrap section">
-      <h2>Winners’ wall</h2>
-      <Cascade>{events.flatMap((e) => lines(e.winners).map((w, i) => {
-        const [place, ...name] = w.split(": ");
-        return <motion.li key={`${e.id}-${i}`} variants={rise}><span>{place}</span><h3>{name.join(": ") || place}</h3><Link to={`/events/${e.id}`}>{e.title}</Link></motion.li>;
-      }))}</Cascade>
-    </div></section>
-  );
-}
 
 export function Events() {
   const { data, error } = useApi("events");
@@ -43,7 +30,6 @@ export function Events() {
             {past.length > 0 && <p className="tally" role="status">{shown.length} events, {shown.reduce((a, e) => a + (e.attendance ?? 0), 0).toLocaleString("en-IN")} attendances recorded</p>}
             <EventRows key={type + year} events={shown} empty={past.length ? "No past events match. Try another type or year." : "Reports will appear here after our first event."} />
           </section>
-          <Winners events={past.filter((e) => lines(e.winners).length)} />
         </>
       )}
     </>
@@ -60,7 +46,7 @@ export function EventPage() {
   return (
     <>
       <PageHead title={e.title} crumb={<p><Link to="/events">Events</Link> / {e.type}</p>}>{e.summary}</PageHead>
-      {e.photos?.length > 0 && <motion.div className="cover" key={e.id} initial={{ clipPath: "inset(0 50% 0 50%)" }} animate={{ clipPath: "inset(0 0% 0 0%)" }} transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}><img src={large(e.photos[0])} alt={`${e.title}, main photo`} /></motion.div>}
+      {e.photos?.length > 0 && <motion.div className="cover" key={e.id} initial={{ clipPath: "inset(0 50% 0 50%)" }} animate={{ clipPath: "inset(0 0% 0 0%)" }} transition={{ duration: 0.9, ease: [0.2, 0.8, 0.2, 1] }}><img src={e.photos[0]} alt={`${e.title}, main photo`} /></motion.div>}
       <div className="wrap section split">
         <div className="prose">
           {(e.description ?? "").split(/\n\s*\n/).filter(Boolean).map((p, i) => <p key={i}>{p}</p>)}
@@ -70,7 +56,7 @@ export function EventPage() {
         <motion.aside className="facts" initial={{ opacity: 0, y: 40 }} animate={{ opacity: 1, y: 0 }}>
           <dl>{[["Date", eventDates(e)], ["Time", e.timeText], ["Venue", e.venue], ["Attendance", e.attendance]].filter(([, v]) => v).map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
           {!isPast(e) && (e.registerUrl ? <a className="btn" href={e.registerUrl}>Register</a> : <p>Registration has not opened yet.</p>)}
-          {e.posterUrl && <a className="poster" href={large(e.posterUrl)}><img src={thumb(e.posterUrl)} alt={`Open the poster for ${e.title}`} /></a>}
+          {e.posterUrl && <a className="poster" href={e.posterUrl}><img src={thumb(e.posterUrl)} alt={`Open the poster for ${e.title}`} /></a>}
         </motion.aside>
       </div>
       {e.photos?.length > 0 && (

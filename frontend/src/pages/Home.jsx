@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, animate, motion, useInView, useScroll, useTransform } from "motion/react";
-import { daysUntil, eventDates, isPast, large, thumb, useApi } from "../api.js";
+import { daysUntil, eventDates, isPast, thumb, useApi } from "../api.js";
 import Achievements from "../components/Achievements.jsx";
 import DigitField from "../components/DigitField.jsx";
 import Terminal from "../components/Terminal.jsx";
@@ -37,7 +37,7 @@ function Featured({ events }) {
   if (!e) return <div ref={ref} />;
   return (
     <section className="featured" ref={ref}>
-      <motion.img src={large(e.photos[0])} alt="" style={{ y, scale: 1.13 }} />
+      <motion.img src={e.photos[0]} alt="" style={{ y, scale: 1.13 }} />
       <motion.div className="card" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }}>
         <p>{e.type}, {eventDates(e)}</p><h2>{e.title}</h2><p>{e.summary}</p>
         <Link className="btn" to={`/events/${e.id}`}>Read the report</Link>
@@ -133,7 +133,13 @@ export default function Home() {
           </motion.div>
         </motion.div>
       </section>
+      <Achievements limit={6} />
       {events.data && <><NextEvent events={events.data} /><Featured events={events.data} /></>}
+      <section className="wrap section">
+        <div className="head"><h2>Recent events</h2><Link to="/events">All events</Link></div>
+        {events.data ? <EventRows events={events.data.filter(isPast).slice(0, 4)} empty="Reports will appear here after our first event." /> : <Status error={events.error} what="events" />}
+      </section>
+      {events.data && <Film events={events.data} />}
       {members.data ? <>{events.data && <Numbers members={members.data} events={events.data} />}<Committees members={members.data} /></> : <div className="wrap section"><Status error={members.error} what="the team" /></div>}
       {events.data && members.data && (
         <section className="wrap section ask">
@@ -141,12 +147,6 @@ export default function Home() {
           <Terminal members={members.data} events={events.data} />
         </section>
       )}
-      <section className="wrap section">
-        <div className="head"><h2>Recent events</h2><Link to="/events">All events</Link></div>
-        {events.data ? <EventRows events={events.data.filter(isPast).slice(0, 4)} empty="Reports will appear here after our first event." /> : <Status error={events.error} what="events" />}
-      </section>
-      <Achievements />
-      {events.data && <Film events={events.data} />}
       <section className="band"><div className="wrap">
         <h2>New to IEEE? You don’t need experience to take part.</h2>
         <Link className="btn" to="/join">How to join</Link>

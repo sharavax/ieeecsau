@@ -87,9 +87,5 @@ const midnight = () => new Date(new Date().setHours(0, 0, 0, 0));
 export const isPast = (e) => day(e.endDate || e.startDate) < midnight();
 export const daysUntil = (s) => Math.round((day(s) - midnight()) / 864e5);
 export const lines = (s) => (s ?? "").split("\n").map((x) => x.trim()).filter(Boolean);
-/** The small version of a photo: Cloudinary makes one on request, and the local server keeps one beside each upload. */
-export const thumb = (url) =>
-  url.startsWith("https://res.cloudinary.com/") ? url.replace("/image/upload/", "/image/upload/c_limit,w_640,q_auto,f_auto/")
-    : url.includes("/uploads/") ? url.replace(/\.\w+$/, "_s.jpg") : url;
-/** The large version, sized for a full screen. */
-export const large = (url) => url.replace(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)/, "$1c_limit,w_1600,q_auto,f_auto/");
+/** The small copy the server keeps beside every upload. */
+export const thumb = (url) => (url.includes("/uploads/") ? url.replace(/\.\w+$/, "_s.jpg") : url);

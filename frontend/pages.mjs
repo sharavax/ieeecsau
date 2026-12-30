@@ -18,7 +18,7 @@ export function writePages(out, SITE, data) {
       .replace("</head>", () => `  ${tags}\n  <link rel="canonical" href="${SITE + path}">\n</head>`));
   };
   page("", NAME, about, cover?.photos[0]);
-  for (const [path, title, text] of [["about", "About", "What the chapter does and how it fits into IEEE."], ["team", "Team", "Current and past committees of the chapter."], ["events", "Events", "Reports and photos from our workshops, contests, talks and visits."], ["gallery", "Gallery", "Photos and posters from chapter events."], ["meetings", "Meetings", "Summaries of chapter meetings."], ["join", "Join", "How to join the IEEE Computer Society at Anurag University."]])
+  for (const [path, title, text] of [["about", "About", "What the chapter does and how it fits into IEEE."], ["team", "Team", "Current and past committees of the chapter."], ["events", "Events", "Reports and photos from our workshops, contests, talks and visits."], ["achievements", "Achievements", "Scholarships, awards and wins by our members."], ["gallery", "Gallery", "Photos and posters from chapter events."], ["meetings", "Meetings", "Summaries of chapter meetings."], ["join", "Join", "How to join the IEEE Computer Society at Anurag University."]])
     page(`${path}/`, `${title} | ${NAME}`, text, cover?.photos[0]);
   for (const e of data.events) page(`events/${e.id}/`, `${e.title} | ${NAME}`, e.summary, e.photos[0]);
 }
