@@ -9,3 +9,6 @@ public-site/
 old-static-site/
 .publish-git/
 frontend/dist/
+
+.vercel
+.env*

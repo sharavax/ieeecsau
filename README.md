@@ -1,6 +1,6 @@
 # IEEE Computer Society, Anurag University SB Chapter: website
 
-**Live site: https://sharavax.github.io/ieeecsau/**
+**Live site: https://ieeecsau.vercel.app** (older copy: https://sharavax.github.io/ieeecsau/)
 
 Java full stack: Spring Boot (REST API, security, database) and React (animated pages). It runs as one Java application. The live site is a read-only copy of it on GitHub Pages, because GitHub Pages cannot run Java.
 
