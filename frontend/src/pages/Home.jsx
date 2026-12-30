@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { AnimatePresence, animate, motion, useInView, useScroll, useTransform } from "motion/react";
-import { daysUntil, eventDates, isPast, thumb, useApi } from "../api.js";
+import { daysUntil, eventDates, isPast, large, thumb, useApi } from "../api.js";
 import Achievements from "../components/Achievements.jsx";
 import DigitField from "../components/DigitField.jsx";
 import Terminal from "../components/Terminal.jsx";
@@ -37,7 +37,7 @@ function Featured({ events }) {
   if (!e) return <div ref={ref} />;
   return (
     <section className="featured" ref={ref}>
-      <motion.img src={e.photos[0]} alt="" style={{ y, scale: 1.13 }} />
+      <motion.img src={large(e.photos[0])} alt="" style={{ y, scale: 1.13 }} />
       <motion.div className="card" initial={{ opacity: 0, x: -60 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, amount: 0.3 }}>
         <p>{e.type}, {eventDates(e)}</p><h2>{e.title}</h2><p>{e.summary}</p>
         <Link className="btn" to={`/events/${e.id}`}>Read the report</Link>

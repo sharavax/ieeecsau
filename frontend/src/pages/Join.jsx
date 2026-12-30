@@ -2,6 +2,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { STATIC, api } from "../api.js";
 import { EMAIL, LOCATION } from "../chapter.js";
+import useSlow from "../components/useSlow.js";
 import Field from "../components/Field.jsx";
 import { Cascade, PageHead, rise } from "../components/ui.jsx";
 
@@ -26,6 +27,7 @@ const FAQ = [
 function MessageForm() {
   const empty = { name: "", email: "", message: "" };
   const [form, setForm] = useState(empty), [state, setState] = useState("idle"), [errors, setErrors] = useState({}), [problem, setProblem] = useState("");
+  const slow = useSlow(state === "sending");
   const bind = (k) => ({ value: form[k], onChange: (e) => setForm({ ...form, [k]: e.target.value }), error: errors[k], required: true });
   const send = async (e) => {
     e.preventDefault();
@@ -50,6 +52,7 @@ function MessageForm() {
           <Field label="Message" type="textarea" maxLength={2000} {...bind("message")} />
           {problem && <p className="error" role="alert">{problem}</p>}
           <button className="btn" disabled={state === "sending"}>{state === "sending" ? "Sending" : "Send message"}</button>
+          {slow && <p className="hint" role="status">The server is waking up. This can take a minute or two, so keep this page open.</p>}
         </motion.form>
       )}
     </AnimatePresence>

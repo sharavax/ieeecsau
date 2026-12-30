@@ -1,0 +1,15 @@
+# Used on Render, where SPRING_PROFILES_ACTIVE=cloud. The secrets come from environment variables:
+#   DATABASE_URL     the connection string from Neon, pasted as it is
+#   CLOUDINARY_URL   cloudinary://key:secret@cloud-name
+#   ADMIN_PASSWORD   the password for /admin
+server:
+  forward-headers-strategy: native
+  servlet:
+    session:
+      cookie:
+        secure: true
+
+app:
+  cloudinary-url: ${CLOUDINARY_URL}
+  # Vercel passes the visitor's own address in this header.
+  client-ip-header: x-vercel-forwarded-for

@@ -42,7 +42,7 @@ export function Status({ error, what }) {
 }
 
 export const Portrait = ({ m, tone }) =>
-  m.photoUrl ? <img className="tile" src={m.photoUrl} alt="" loading="lazy" /> : <DigitTile name={m.name} tone={tone} />;
+  m.photoUrl ? <img className="tile" src={thumb(m.photoUrl)} alt="" loading="lazy" /> : <DigitTile name={m.name} tone={tone} />;
 
 export const Profiles = ({ m }) => (m.linkedin || m.github) && (
   <p className="out">

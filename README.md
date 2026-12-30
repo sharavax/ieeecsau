@@ -59,9 +59,19 @@ Set these environment variables before starting:
 
 The `ieee_cs` database is created automatically. It starts with only the 2026-27 team; existing H2 records are not copied.
 
-## Hosting the full Java app online
+## Put the full app online (Vercel, Render, Neon, Cloudinary)
 
-Only needed if the admin panel and message form should work online. Use a host that runs Java 17 with HTTPS and keeps files on disk between restarts.
+| Service | Job | Settings come from |
+| --- | --- | --- |
+| Vercel | The React site. Passes `/api` on to Render | `frontend/vercel.json`, root directory `frontend` |
+| Render | The Java backend | `render.yaml`, `backend/Dockerfile` |
+| Neon | PostgreSQL database | `DATABASE_URL` on Render |
+| Cloudinary | Photos | `CLOUDINARY_URL` on Render |
 
-- Set a permanent admin password through the `ADMIN_PASSWORD` environment variable.
-- If the host puts a proxy in front of the app, set `SERVER_FORWARD_HEADERS_STRATEGY=native`, or the limits on sign-ins and messages will treat all visitors as one.
+1. **Render:** New > Blueprint, choose this repository, and enter `DATABASE_URL`, `CLOUDINARY_URL` and `ADMIN_PASSWORD` (12 characters or more). Never put these in this repository.
+2. If the address Render gives is not `https://ieeecsau-api.onrender.com`, change it in `frontend/vercel.json`.
+3. **Move the content:** run `start.bat`, then `migrate.bat`. It can be run again safely.
+4. **Save a copy:** on GitHub, Actions > Save content > Run workflow. It then runs every night. Vercel shows this copy at once while the free Render server wakes up.
+5. **Vercel:** import this repository with the root directory set to `frontend`.
+
+After that, make all changes in the online admin panel. The site on this computer is then only for testing.

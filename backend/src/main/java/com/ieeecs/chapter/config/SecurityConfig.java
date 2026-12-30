@@ -1,5 +1,6 @@
 package com.ieeecs.chapter.config;
 
+import com.ieeecs.chapter.web.ClientAddress;
 import com.ieeecs.chapter.web.RateLimiter;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -11,6 +12,7 @@ import java.util.UUID;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.core.env.Environment;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
@@ -31,7 +33,7 @@ class SecurityConfig {
     private static final String LOGIN = "/api/auth/login";
 
     @Bean
-    SecurityFilterChain security(HttpSecurity http, RateLimiter limiter) throws Exception {
+    SecurityFilterChain security(HttpSecurity http, RateLimiter limiter, ClientAddress address) throws Exception {
         return http
             .authorizeHttpRequests(a -> a
                 .requestMatchers(HttpMethod.POST, "/api/messages").permitAll()
@@ -49,20 +51,20 @@ class SecurityConfig {
                 .logoutSuccessHandler(new HttpStatusReturningLogoutSuccessHandler(HttpStatus.NO_CONTENT)))
             .exceptionHandling(e -> e.authenticationEntryPoint(new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
             .headers(h -> h.contentSecurityPolicy(p -> p.policyDirectives(
-                "default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; "
+                "default-src 'self'; img-src 'self' data: blob: https://res.cloudinary.com; style-src 'self' 'unsafe-inline'; "
                 + "object-src 'none'; base-uri 'self'; frame-ancestors 'none'")))
-            .addFilterBefore(loginThrottle(limiter), UsernamePasswordAuthenticationFilter.class)
+            .addFilterBefore(loginThrottle(limiter, address), UsernamePasswordAuthenticationFilter.class)
             .build();
     }
 
     /** Slows down password guessing: 10 attempts per address every 15 minutes. */
-    private static OncePerRequestFilter loginThrottle(RateLimiter limiter) {
+    private static OncePerRequestFilter loginThrottle(RateLimiter limiter, ClientAddress address) {
         return new OncePerRequestFilter() {
             @Override
             protected void doFilterInternal(HttpServletRequest req, HttpServletResponse res, FilterChain chain)
                     throws ServletException, IOException {
                 if (req.getMethod().equals("POST") && req.getRequestURI().equals(LOGIN)
-                        && !limiter.tryAcquire("login:" + req.getRemoteAddr(), 10, Duration.ofMinutes(15))) {
+                        && !limiter.tryAcquire("login:" + address.of(req), 10, Duration.ofMinutes(15))) {
                     res.setStatus(429);
                     return;
                 }
@@ -77,9 +79,13 @@ class SecurityConfig {
     }
 
     @Bean
-    UserDetailsService admin(PasswordEncoder encoder,
+    UserDetailsService admin(PasswordEncoder encoder, Environment environment,
                              @Value("${app.admin.username}") String username,
                              @Value("${app.admin.password}") String password) {
+        boolean online = environment.matchesProfiles("cloud");
+        if (online && password.length() < 12) {
+            throw new IllegalStateException("Set ADMIN_PASSWORD to at least 12 characters");
+        }
         if (password.isBlank()) {
             password = UUID.randomUUID().toString();
             System.out.printf("%n  Admin sign-in for this run:  %s  /  %s%n%n", username, password);

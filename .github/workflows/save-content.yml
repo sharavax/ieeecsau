@@ -1,0 +1,28 @@
+# Once a day, keeps a copy of the online content in this repository.
+# Vercel shows that copy while the free Render server wakes up, and it doubles as a backup.
+name: Save content
+on:
+  schedule:
+    - cron: "30 20 * * *" # 2 AM in India
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  save:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      # The daily run starts working after you have run this once by hand (Actions > Save content > Run workflow).
+      - if: github.event_name == 'workflow_dispatch' || hashFiles('frontend/saved/events.json') != ''
+        run: node frontend/save.mjs
+      - run: |
+          [ -d frontend/saved ] || exit 0
+          git add frontend/saved
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Save online content"
+          git push

@@ -1,0 +1,22 @@
+# Render reads this file (New > Blueprint) and asks for the three secret values.
+services:
+  - type: web
+    name: ieeecsau-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    buildFilter:
+      paths:
+        - backend/**
+    envVars:
+      - key: SPRING_PROFILES_ACTIVE
+        value: cloud
+      - key: DATABASE_URL
+        sync: false
+      - key: CLOUDINARY_URL
+        sync: false
+      - key: ADMIN_PASSWORD
+        sync: false

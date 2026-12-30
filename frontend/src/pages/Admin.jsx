@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { api } from "../api.js";
+import { api, thumb } from "../api.js";
+import useSlow from "../components/useSlow.js";
 import Field from "../components/Field.jsx";
 import { PageHead } from "../components/ui.jsx";
 
@@ -79,7 +80,7 @@ function Photos({ label, hint, value, many, onChange, onBusy }) {
   };
   return (
     <fieldset className="field-row"><legend>{label}</legend>
-      <div className="thumbs">{list.map((u, i) => <div key={u}><img src={u} alt={`Photo ${i + 1}`} /><button type="button" onClick={() => onChange(many ? value.filter((x) => x !== u) : "")}>Remove</button></div>)}</div>
+      <div className="thumbs">{list.map((u, i) => <div key={u}><img src={thumb(u)} alt={`Photo ${i + 1}`} /><button type="button" onClick={() => onChange(many ? value.filter((x) => x !== u) : "")}>Remove</button></div>)}</div>
       <input type="file" accept="image/jpeg,image/png" multiple={many} onChange={add} aria-label={`Add ${label.toLowerCase()}`} />
       {hint && <p className="hint">{hint}</p>}
       {error && <p className="error" role="alert">{error}</p>}
@@ -168,6 +169,7 @@ function SignIn({ onDone }) {
 
 export default function Admin() {
   const [signedIn, setSignedIn] = useState(null), [tab, setTab] = useState("events");
+  const slow = useSlow(signedIn === null);
   const expired = useCallback(() => setSignedIn(false), []);
   useEffect(() => { api("auth/me").then((r) => setSignedIn(r.signedIn), expired); }, [expired]);
   const signOut = async () => { try { await api("auth/logout", { method: "POST" }); } finally { setSignedIn(false); } };
@@ -175,6 +177,7 @@ export default function Admin() {
     <>
       <PageHead title="Manage the site">For committee members who update the website.</PageHead>
       <div className="wrap section">
+        {signedIn === null && <p className="empty" role="status">{slow ? "The server is waking up. This can take a minute or two." : "Loading"}</p>}
         {signedIn === false && <SignIn onDone={() => setSignedIn(true)} />}
         {signedIn && <>
           <div className="tabs" role="group" aria-label="What to manage">

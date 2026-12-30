@@ -26,16 +26,19 @@ class ContactController {
 
     private final ContactMessageRepository repository;
     private final RateLimiter limiter;
+    private final ClientAddress address;
 
-    ContactController(ContactMessageRepository repository, RateLimiter limiter) {
+    ContactController(ContactMessageRepository repository, RateLimiter limiter, ClientAddress address) {
         this.repository = repository;
         this.limiter = limiter;
+        this.address = address;
     }
 
     @PostMapping
     @ResponseStatus(HttpStatus.NO_CONTENT)
     void send(@Valid @RequestBody ContactMessage message, HttpServletRequest request) {
-        if (!limiter.tryAcquire("message:" + request.getRemoteAddr(), 5, Duration.ofHours(1))) {
+        if (!limiter.tryAcquire("message:" + address.of(request), 5, Duration.ofHours(1))
+                || !limiter.tryAcquire("messages", 200, Duration.ofDays(1))) {
             throw new ResponseStatusException(HttpStatus.TOO_MANY_REQUESTS);
         }
         message.setId(null);

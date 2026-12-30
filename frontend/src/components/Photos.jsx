@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { motion } from "motion/react";
-import { thumb } from "../api.js";
+import { large, thumb } from "../api.js";
 
 /** Full-screen viewer. Arrow keys move, Escape closes. */
 function Viewer({ items, at, onMove, onClose }) {
@@ -12,7 +12,7 @@ function Viewer({ items, at, onMove, onClose }) {
     <dialog ref={ref} className="viewer" aria-label="Photo viewer" onClose={onClose}
       onClick={(e) => e.target === e.currentTarget && ref.current.close()}
       onKeyDown={(e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); }}>
-      <motion.img key={item.src} src={item.src} alt={item.alt} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} />
+      <motion.img key={item.src} src={large(item.src)} alt={item.alt} initial={{ opacity: 0, scale: 0.94 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.3 }} />
       <div className="viewer-bar">
         <p>{item.to ? <Link to={item.to}>{item.label}</Link> : item.label} <span>{at + 1} of {items.length}</span></p>
         <div>

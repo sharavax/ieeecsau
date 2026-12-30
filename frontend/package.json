@@ -4,7 +4,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "build:online": "vite build --mode online && node online.mjs"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^6.0.1",

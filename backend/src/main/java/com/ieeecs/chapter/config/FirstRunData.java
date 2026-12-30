@@ -4,10 +4,12 @@ import com.ieeecs.chapter.model.Member;
 import com.ieeecs.chapter.model.Member.Body;
 import com.ieeecs.chapter.repository.MemberRepository;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Component;
 
 /** Adds the 2026-27 team to an empty database. After that, change everything from the admin page, not here. */
 @Component
+@Profile("!cloud")
 class FirstRunData implements CommandLineRunner {
 
     private static final String TERM = "2026-27";
